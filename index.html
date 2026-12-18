@@ -1,0 +1,3350 @@
+<!--
+ * Project: Hotel Alcynne - Portal Web Profesional
+ * Architecture & Development: Developer Studio Digital
+ * Tech Stack: Vanilla JS, Tailwind CSS, HTML5
+ -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("darkModeDefaultV2") !== "1") {
+            localStorage.removeItem("darkMode");
+            localStorage.setItem("darkModeDefaultV2", "1");
+          }
+          var saved = localStorage.getItem("darkMode");
+          if (saved !== "false") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org; base-uri 'self'; object-src 'none'; form-action 'self';"
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>
+      Hotel en Tijuana Cerca de la Garita San Ysidro | Hotel Alcynne
+    </title>
+    <meta
+      name="description"
+      content="Hotel Alcynne en Tijuana, a 5 min de la Garita San Ysidro. Habitaciones cómodas, estacionamiento, Wi-Fi gratis y recepción 24/7. Reserva por WhatsApp."
+    />
+    <meta
+      name="keywords"
+      content="Hotel Tijuana, Hotel Alcynne, hospedaje Tijuana, hotel pet friendly Tijuana, hotel con mascotas Tijuana, hotel cerca garita San Ysidro, hotel paso fronterizo Tijuana, habitaciones Tijuana"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    />
+    <link rel="icon" type="image/png" href="img/simbolo-01.png" />
+    <link rel="shortcut icon" href="img/simbolo-01.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/simbolo-01.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#0f2342" />
+    <meta name="apple-mobile-web-app-title" content="Hotel Alcynne" />
+    <meta name="application-name" content="Hotel Alcynne" />
+    <link
+      rel="preload"
+      as="image"
+      href="img/imagen-013.avif"
+      type="image/avif"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="tailwind.min.css?v=2" />
+    <link rel="stylesheet" href="styles.min.css?v=108" />
+    <link rel="stylesheet" href="styles.css?v=34" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <link rel="canonical" href="https://www.hotelalcynne.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel Alcynne" />
+    <meta
+      property="og:title"
+      content="Hotel en Tijuana Cerca de la Garita San Ysidro | Hotel Alcynne"
+    />
+    <meta
+      property="og:description"
+      content="Hotel Alcynne en Tijuana, a 5 min de la Garita San Ysidro. Habitaciones cómodas, estacionamiento, Wi-Fi gratis y recepción 24/7. Reserva por WhatsApp."
+    />
+    <meta property="og:url" content="https://www.hotelalcynne.com/" />
+    <meta
+      property="og:image"
+      content="https://www.hotelalcynne.com/img/miniatura.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta
+      property="og:image:alt"
+      content="Hotel Alcynne — hospedaje en Tijuana cerca de la Garita San Ysidro"
+    />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Hotel en Tijuana Cerca de la Garita San Ysidro | Hotel Alcynne"
+    />
+    <meta
+      name="twitter:description"
+      content="Hotel Alcynne en Tijuana, a 5 min de la Garita San Ysidro. Habitaciones cómodas, estacionamiento, Wi-Fi gratis y recepción 24/7."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.hotelalcynne.com/img/miniatura.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Hotel Alcynne — hospedaje en Tijuana cerca de la Garita San Ysidro"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.hotelalcynne.com/#website",
+        "url": "https://www.hotelalcynne.com/",
+        "name": "Hotel Alcynne",
+        "description": "Hotel Alcynne — hospedaje en Tijuana cerca de la Garita San Ysidro.",
+        "inLanguage": "es-MX",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.google.com/search?q=site%3Ahotelalcynne.com+{search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://www.hotelalcynne.com/#webpage",
+        "url": "https://www.hotelalcynne.com/",
+        "name": "Hotel en Tijuana Cerca de la Garita San Ysidro | Hotel Alcynne",
+        "description": "Hotel Alcynne en Tijuana, a 5 min de la Garita San Ysidro. Habitaciones cómodas, estacionamiento, Wi-Fi gratis y recepción 24/7.",
+        "isPartOf": { "@id": "https://www.hotelalcynne.com/#website" },
+        "about": { "@id": "https://www.hotelalcynne.com/#hotel" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.hotelalcynne.com/img/miniatura.png",
+          "width": 1920,
+          "height": 1080,
+          "caption": "Hotel Alcynne — hospedaje en Tijuana cerca de la Garita San Ysidro"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "@id": "https://www.hotelalcynne.com/#hotel",
+        "name": "Hotel Alcynne",
+        "url": "https://www.hotelalcynne.com/",
+        "description": "Hotel Alcynne en Tijuana, a 5 minutos de la Garita San Ysidro. Habitaciones cómodas, recepción 24/7, estacionamiento privado y Wi-Fi gratis.",
+        "image": [
+          "https://www.hotelalcynne.com/img/miniatura.png",
+          "https://www.hotelalcynne.com/img/imagen-01.webp",
+          "https://www.hotelalcynne.com/img/imagen-02.webp",
+          "https://www.hotelalcynne.com/img/imagen-03.webp"
+        ],
+        "logo": "https://www.hotelalcynne.com/img/imagen-14.webp",
+        "telephone": "+52-612-224-7954",
+        "priceRange": "$500 - $1600 MXN",
+        "currenciesAccepted": "MXN, USD",
+        "paymentAccepted": "Efectivo, Tarjeta de crédito, Tarjeta de débito",
+        "checkinTime": "13:00",
+        "checkoutTime": "12:00",
+        "petsAllowed": true,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Azueta #1589, Col. Libertad",
+          "addressLocality": "Tijuana",
+          "addressRegion": "BC",
+          "postalCode": "22400",
+          "addressCountry": "MX"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.5365291,
+          "longitude": -117.0081013
+        },
+        "hasMap": "https://www.google.com/maps/place/Hotel+Alcynne/@32.5365291,-117.0081013,17z/data=!4m11!3m10!1s0x80d94860a5661335:0x886b3152c9f78dbd!5m2!4m1!1i2!8m2!3d32.5365291!4d-117.0081013!9m1!1b1!16s%2Fg%2F11b6_7tt50?hl=es",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.2",
+          "reviewCount": "124",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2022-01-01",
+            "reviewBody": "Honestly just want to give thanks to the whole team. Went there, forgot more than 2k in the room wallet and all, called the next day, they said yes it's here — 'nothing gets lost here'. If you come through here you are in good hands."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2018-01-01",
+            "reviewBody": "Un excelente lugar confortable para convivir en familia. Pasé un momento muy agradable, buen servicio y un personal muy amable. Comida muy rica, recomendable."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2020-01-01",
+            "reviewBody": "De lo mejor. Me atendieron rápido y con muy buen precio y atención. Solo les falta una terminal para pagar con tarjeta, pero todo muy bien."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2022-01-01",
+            "reviewBody": "One of the best hotels in Mexico. I highly recommend to give it a try."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2020-01-01",
+            "reviewBody": "Very nice & clean rooms, friendly staff & my favorite — HOT WATER!"
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2018-01-01",
+            "reviewBody": "Lugar muy adecuado para las personas que quieran tener privacidad y tranquilidad, en una zona céntrica y sin tráfico, cerca del aeropuerto."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "4",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2021-01-01",
+            "reviewBody": "Nice and clean rooms, hot water, private parking, great price."
+          },
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "4",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Reseña verificada en Google"
+            },
+            "datePublished": "2020-01-01",
+            "reviewBody": "Comfortable, clean, not expensive. You can rent a room from 5 to 24 hrs. Family oriented with no adult movies."
+          }
+        ],
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Wi-Fi gratuito",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Estacionamiento privado",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Aire acondicionado",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Recepción 24/7",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Se admiten mascotas",
+            "value": true
+          }
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "name": "Habitación Tiempo Limitado (4 horas)",
+            "description": "Habitación con cama Queen, A/C, Wi-Fi y estacionamiento por 4 horas. Ideal para descansos rápidos.",
+            "price": "500",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2026-01-01",
+            "url": "https://www.hotelalcynne.com/#habitaciones",
+            "itemOffered": {
+              "@type": "HotelRoom",
+              "name": "Habitación Tiempo Limitado",
+              "occupancy": {
+                "@type": "QuantitativeValue",
+                "maxValue": 2
+              },
+              "bed": {
+                "@type": "BedDetails",
+                "numberOfBeds": 1,
+                "typeOfBed": "Queen"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Habitación Sencilla (24 horas)",
+            "description": "Habitación con cama Queen, A/C, Wi-Fi y estacionamiento por 24 horas. Hasta 2 personas.",
+            "price": "1300",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2026-01-01",
+            "url": "https://www.hotelalcynne.com/#habitaciones",
+            "itemOffered": {
+              "@type": "HotelRoom",
+              "name": "Habitación Sencilla",
+              "occupancy": {
+                "@type": "QuantitativeValue",
+                "maxValue": 2
+              },
+              "bed": {
+                "@type": "BedDetails",
+                "numberOfBeds": 1,
+                "typeOfBed": "Queen"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Habitación Doble (24 horas)",
+            "description": "Habitación amplia con dos camas, A/C, Wi-Fi y estacionamiento por 24 horas. Ideal para familias o grupos pequeños.",
+            "price": "1600",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2026-01-01",
+            "url": "https://www.hotelalcynne.com/#habitaciones",
+            "itemOffered": {
+              "@type": "HotelRoom",
+              "name": "Habitación Doble",
+              "occupancy": {
+                "@type": "QuantitativeValue",
+                "maxValue": 4
+              },
+              "bed": {
+                "@type": "BedDetails",
+                "numberOfBeds": 2,
+                "typeOfBed": "Queen"
+              }
+            }
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/hotel.alcynne",
+          "https://www.google.com/maps/place/Hotel+Alcynne/@32.5365291,-117.0081013,17z/data=!4m11!3m10!1s0x80d94860a5661335:0x886b3152c9f78dbd!5m2!4m1!1i2!8m2!3d32.5365291!4d-117.0081013!9m1!1b1!16s%2Fg%2F11b6_7tt50?hl=es"
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://www.hotelalcynne.com/#organization",
+        "name": "Hotel Alcynne",
+        "url": "https://www.hotelalcynne.com/",
+        "logo": "https://www.hotelalcynne.com/img/imagen-14.webp",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+52-612-224-7954",
+          "contactType": "reservations",
+          "areaServed": "MX",
+          "availableLanguage": ["Spanish", "English"]
+        },
+        "sameAs": [
+          "https://www.facebook.com/hotel.alcynne",
+          "https://www.google.com/maps/place/Hotel+Alcynne/@32.5365291,-117.0081013,17z/data=!4m11!3m10!1s0x80d94860a5661335:0x886b3152c9f78dbd!5m2!4m1!1i2!8m2!3d32.5365291!4d-117.0081013!9m1!1b1!16s%2Fg%2F11b6_7tt50?hl=es"
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Inicio",
+            "url": "https://www.hotelalcynne.com/#inicio"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Habitaciones",
+            "url": "https://www.hotelalcynne.com/#habitaciones"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Servicios",
+            "url": "https://www.hotelalcynne.com/#servicios"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "Tour Virtual",
+            "url": "https://www.hotelalcynne.com/#tour-virtual"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Galería",
+            "url": "https://www.hotelalcynne.com/#galeria"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 6,
+            "name": "Reseñas",
+            "url": "https://www.hotelalcynne.com/#testimonios"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 7,
+            "name": "Contacto",
+            "url": "https://www.hotelalcynne.com/#contacto"
+          }
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://www.hotelalcynne.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuál es el horario de check-in y check-out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El check-in es a partir de las 13:00 hrs y el check-out hasta las 12:00 hrs del día siguiente. Contamos con recepción 24/7 para tu comodidad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuestan las habitaciones en Hotel Alcynne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las tarifas son: Habitación Tiempo Limitado (4 horas) $500 MXN, Habitación Sencilla (24 horas) desde $1,300 MXN y Habitación Doble (24 horas) desde $1,600 MXN. Todos los precios incluyen impuestos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Aceptan mascotas en Hotel Alcynne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, se admiten mascotas con un depósito reembolsable de $500 MXN, el cual se devuelve a la salida siempre que la habitación no presente daños causados por la mascota."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hotel Alcynne está cerca de la garita San Ysidro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, estamos a solo 5 minutos en auto de la garita San Ysidro. Nuestra ubicación en Avenida Azueta #1589, Col. Libertad es ideal para quienes cruzan la frontera."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tienen estacionamiento privado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, contamos con estacionamiento privado, seguro y vigilado las 24 horas, sin costo adicional para huéspedes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué métodos de pago aceptan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceptamos efectivo, tarjetas de crédito y débito (Visa, Mastercard, American Express). Manejamos pesos mexicanos (MXN) y dólares estadounidenses (USD)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El Wi-Fi es gratuito?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, ofrecemos Wi-Fi gratuito de alta velocidad en todas las áreas del hotel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo reservar una habitación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes reservar llamando al +52 612 224 7954, enviando un mensaje por WhatsApp o directamente en recepción. Recomendamos reservar con anticipación en temporada alta."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="holiday-promo-banner">
+      <span
+        class="holiday-promo-decoration holiday-promo-decoration--left"
+        aria-hidden="true"
+      >
+        <span class="holiday-promo-branch"></span>
+        <span class="holiday-promo-ball holiday-promo-ball--gold"></span>
+        <span class="holiday-promo-ball holiday-promo-ball--red"></span>
+      </span>
+      <span class="holiday-promo-copy">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <span class="holiday-promo-copy-text"
+          >¡Feliz Navidad y próspero Año Nuevo 2027<br />a todos nuestros
+          clientes! Gracias por su confianza</span
+        >
+        <i class="fas fa-star" aria-hidden="true"></i>
+      </span>
+      <span
+        class="holiday-promo-decoration holiday-promo-decoration--right"
+        aria-hidden="true"
+      >
+        <span class="holiday-promo-branch"></span>
+        <span class="holiday-promo-ball holiday-promo-ball--red"></span>
+        <span class="holiday-promo-ball holiday-promo-ball--gold"></span>
+      </span>
+      <span class="holiday-promo-snow" aria-hidden="true">
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+      </span>
+    </div>
+    <div class="wa-widget-container">
+      <div class="wa-marquee-box" aria-hidden="true">
+        <div class="wa-marquee-track" aria-hidden="true">
+          <span>Escríbenos por WhatsApp</span>
+        </div>
+      </div>
+      <a
+        href="https://wa.me/5216122247954?text=Hola%2C%20quiero%20informaci%C3%B3n."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fab-pill fab-pill--wa fab-pill--wa-icon-only"
+        aria-label="WhatsApp"
+      >
+        <span class="fab-pill-icon-wrap fab-pill-icon-wrap--wa"
+          ><i class="fab fa-whatsapp" aria-hidden="true"></i
+        ></span>
+      </a>
+    </div>
+    <div class="page-snow" aria-hidden="true">
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+      <span class="hero-snowflake">❄</span>
+    </div>
+    <!-- Asistente Virtual -->
+    <div id="chat-assistant" class="chat-assistant" aria-live="polite">
+      <div
+        id="chat-panel"
+        class="chat-panel"
+        role="dialog"
+        aria-labelledby="chat-title"
+        aria-modal="true"
+        hidden
+        aria-hidden="true"
+      >
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar"><i class="fas fa-concierge-bell"></i></div>
+            <div>
+              <p id="chat-title" class="chat-title">Asistente Alcynne</p>
+              <p class="chat-status">
+                <span class="chat-status-dot"></span> En línea · Responde al
+                instante
+              </p>
+            </div>
+          </div>
+          <button
+            id="chat-close"
+            type="button"
+            class="chat-close"
+            aria-label="Cerrar asistente"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="chat-quick-replies" class="chat-quick-replies"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Escribe tu pregunta..."
+            autocomplete="off"
+            maxlength="300"
+          />
+          <button type="submit" aria-label="Enviar mensaje">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+      <button
+        id="chat-toggle"
+        type="button"
+        class="fab-pill fab-pill--assistant chat-toggle"
+        title="Asistente Virtual 24/7"
+        aria-label="Asistente Virtual 24/7"
+        aria-expanded="false"
+      >
+        <span class="chat-toggle-icon-wrap">
+          <span class="chat-toggle-ripple" aria-hidden="true"></span>
+          <span
+            class="chat-toggle-ripple chat-toggle-ripple--2"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="chat-toggle-ripple chat-toggle-ripple--3"
+            aria-hidden="true"
+          ></span>
+          <i class="fas fa-robot chat-toggle-icon-open" aria-hidden="true"></i>
+          <i
+            class="fas fa-times chat-toggle-icon-close"
+            aria-hidden="true"
+            hidden
+          ></i>
+        </span>
+        <span class="chat-toggle-copy">
+          <span class="chat-toggle-headline">¿Necesitas ayuda?</span>
+          <span class="chat-toggle-subline">Asistente Virtual 24/7</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ══════════════ HEADER ══════════════ -->
+    <header id="main-header" class="fixed top-0 w-full z-50">
+      <nav class="navbar-inner container mx-auto px-6 py-4">
+        <div class="navbar-brand flex items-center gap-3">
+          <picture>
+            <source srcset="img/simbolo-01.png" type="image/png" />
+            <img
+              src="img/simbolo-01.png"
+              alt="Logo Hotel Alcynne"
+              class="navbar-hotel-logo"
+              decoding="async"
+              width="40"
+              height="40"
+            />
+          </picture>
+          <span class="navbar-brand-copy">
+            <span class="navbar-brand-name">Hotel <em>Alcynne</em></span>
+            <span class="navbar-brand-tagline">Seguro te espera</span>
+          </span>
+        </div>
+
+        <a
+          href="tel:+5216122247954"
+          class="navbar-phone"
+          aria-label="Llamar al 612 224 7954"
+        >
+          <i class="fas fa-phone-alt"></i>
+          <span class="navbar-phone-full">+52 612 224 7954</span>
+          <span class="navbar-phone-short">612 224 7954</span>
+        </a>
+
+        <div class="navbar-actions">
+          <div class="navbar-links">
+            <a href="#inicio" class="nav-link">Inicio</a>
+            <a href="#habitaciones" class="nav-link">Habitaciones</a>
+            <a href="#servicios" class="nav-link">Servicios</a>
+            <a href="#galeria" class="nav-link">Galería</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+          </div>
+          <button
+            id="dark-mode-toggle"
+            type="button"
+            class="navbar-dark-toggle"
+            aria-label="Cambiar modo oscuro"
+          >
+            <i id="dark-icon" class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <div class="navbar-mobile">
+          <button
+            id="dark-mode-toggle-mobile"
+            type="button"
+            class="navbar-dark-toggle"
+            aria-label="Cambiar modo oscuro"
+          >
+            <i id="dark-icon-mobile" class="fas fa-moon"></i>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="mobile-menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu-panel" hidden aria-hidden="true">
+      <div class="mobile-menu-links">
+        <a href="#inicio" class="nav-link block py-2">Inicio</a>
+        <a href="#habitaciones" class="nav-link block py-2">Habitaciones</a>
+        <a href="#servicios" class="nav-link block py-2">Servicios</a>
+        <a href="#galeria" class="nav-link block py-2">Galería</a>
+        <a href="#contacto" class="nav-link block py-2">Contacto</a>
+      </div>
+    </div>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section id="inicio">
+      <div class="hero-img">
+        <picture>
+          <source srcset="img/imagen-013.avif" type="image/avif" />
+          <img
+            src="img/imagen-013.webp"
+            alt="Fachada del Hotel Alcynne en Tijuana, cerca de la Garita San Ysidro"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <i class="fas fa-star"></i> Tijuana, Baja California
+          </div>
+          <div class="hero-badge hero-badge--pet">
+            <i class="fas fa-paw"></i> Pet Friendly
+          </div>
+        </div>
+        <div class="hero-brand">
+          <img
+            class="hero-symbol"
+            src="img/simbolo-01.png"
+            alt="Símbolo de Hotel Alcynne"
+            width="1600"
+            height="1600"
+            decoding="async"
+          />
+          <h1 class="hero-title">Hotel <em>Alcynne</em></h1>
+        </div>
+        <p class="hero-sub">A 5 minutos de la Garita San Ysidro.</p>
+        <div class="hero-ctas">
+          <a href="#habitaciones" class="btn-outline-gold">
+            <i class="fas fa-bed"></i> Ver Habitaciones
+          </a>
+          <a
+            href="https://wa.me/5216122247954?text=Hola,%20me%20gustaría%20reservar%20en%20Hotel%20Alcynne"
+            target="_blank"
+            rel="noopener"
+            class="btn-gold"
+          >
+            <i class="fab fa-whatsapp"></i> Reservar Ahora
+          </a>
+        </div>
+      </div>
+      <a href="#premium-strip" class="hero-scroll" aria-label="Ver más">
+        <span></span>
+      </a>
+      <div class="hero-stats">
+        <div class="container mx-auto px-6">
+          <div class="hero-stats-grid">
+            <div class="hero-stat-item">
+              <p class="hero-stat-num">24/7</p>
+              <p class="hero-stat-label">Recepción</p>
+            </div>
+            <div class="hero-stat-item">
+              <p class="hero-stat-num">4.2</p>
+              <p class="hero-stat-label">Calificación</p>
+            </div>
+            <div class="hero-stat-item">
+              <p class="hero-stat-num">100%</p>
+              <p class="hero-stat-label">Privacidad</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja premium -->
+    <section id="premium-strip" class="premium-strip">
+      <div class="container mx-auto px-6">
+        <div class="premium-strip-grid">
+          <div class="premium-pill" data-aos="fade-up" data-aos-delay="0">
+            <div class="premium-pill-icon">
+              <i class="fas fa-concierge-bell"></i>
+            </div>
+            <div>
+              <p class="premium-pill-title">Atención Personalizada</p>
+              <p class="premium-pill-text">Servicio cordial las 24 horas</p>
+            </div>
+          </div>
+          <div class="premium-pill" data-aos="fade-up" data-aos-delay="100">
+            <div class="premium-pill-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>
+              <p class="premium-pill-title">Seguridad Garantizada</p>
+              <p class="premium-pill-text">Vigilancia y acceso controlado</p>
+            </div>
+          </div>
+          <div class="premium-pill" data-aos="fade-up" data-aos-delay="200">
+            <div class="premium-pill-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <p class="premium-pill-title">Ubicación Estratégica</p>
+              <p class="premium-pill-text">Cerca de la frontera y Zona Río</p>
+            </div>
+          </div>
+          <div class="premium-pill" data-aos="fade-up" data-aos-delay="300">
+            <div class="premium-pill-icon"><i class="fas fa-paw"></i></div>
+            <div>
+              <p class="premium-pill-title">Pet Friendly</p>
+              <p class="premium-pill-text">
+                Mascotas bienvenidas · depósito reembolsable
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Sellos de confianza -->
+        <div class="trust-badges" data-aos="fade-up">
+          <div class="trust-badge">
+            <i class="fas fa-user-check"></i> Huéspedes verificados
+          </div>
+          <div class="trust-badge"><i class="fas fa-lock"></i> Pago seguro</div>
+          <div class="trust-badge">
+            <i class="fas fa-headset"></i> Atención 24/7
+          </div>
+          <div class="trust-badge">
+            <i class="fas fa-certificate"></i> Estancia garantizada
+          </div>
+          <div class="trust-badge"><i class="fas fa-paw"></i> Pet Friendly</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider premium-strip-wave u-bg-cream">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,22 C360,-18 1080,62 1440,22 L1440,64 L0,64 Z"
+          fill="var(--cream)"
+        />
+      </svg>
+    </div>
+
+    <!-- ══════════════ BIENVENIDA ══════════════ -->
+    <section class="py-20 u-bg-cream">
+      <div class="dark:hidden u-bg-cream"></div>
+      <div class="container mx-auto px-6">
+        <div
+          class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-14"
+        >
+          <div class="md:w-1/2" data-aos="fade-right">
+            <div
+              class="gallery-item cursor-pointer"
+              onclick="openImageModal('img/imagen-05.webp')"
+            >
+              <span class="image-zoom-hint">
+                <i class="fas fa-search-plus"></i> Da clic para ampliar
+              </span>
+              <picture>
+                <source srcset="img/imagen-05.avif" type="image/avif" />
+                <img
+                  src="img/imagen-05.webp"
+                  alt="Hotel Alcynne"
+                  class="w-full rounded-2xl shadow-2xl object-contain u-img-bordered"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="509"
+                />
+              </picture>
+            </div>
+          </div>
+          <div class="md:w-1/2" data-aos="fade-left">
+            <p
+              class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+            >
+              Bienvenido
+            </p>
+            <div class="welcome-title-row">
+              <img
+                src="img/simbolo-01.png"
+                alt=""
+                class="welcome-title-symbol"
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+              <h2
+                class="font-display text-4xl md:text-5xl font-bold mb-5 leading-tight u-text-navy"
+              >
+                Hotel Alcynne<br /><em class="u-em-gold-italic">en Tijuana</em>
+              </h2>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 text-base"
+            >
+              En Hotel ALCYNNE cada detalle está pensado para ofrecerte una
+              experiencia única donde la
+              <strong class="dark:text-white u-text-red">privacidad</strong>
+              es respetada, la
+              <strong class="dark:text-white u-text-red">seguridad</strong>
+              es prioridad y el
+              <strong class="dark:text-white u-text-red">confort</strong>
+              se siente en cada rincón.
+            </p>
+            <div class="u-flex-wrap-gap">
+              <span
+                class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+              >
+                <i class="fas fa-shield-alt u-text-gold"></i>
+                Seguridad 24/7</span
+              >
+              <span
+                class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+              >
+                <i class="fas fa-wifi u-text-gold"></i> Wi-Fi gratuito</span
+              >
+              <span
+                class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+              >
+                <i class="fas fa-car u-text-gold"></i>
+                Estacionamiento privado</span
+              >
+              <span
+                class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+              >
+                <i class="fas fa-credit-card u-text-gold"></i>
+                Pago con tarjeta</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ EXPERIENCIA ══════════════ -->
+    <section id="experiencia" class="py-20 experiencia-section u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            La experiencia Alcynne
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Más que un hotel, un refugio
+          </h2>
+          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mt-5">
+            Cada detalle está pensado para que tu estancia sea cómoda, segura y
+            memorable desde el primer momento.
+          </p>
+        </div>
+        <div class="experiencia-grid">
+          <div class="experiencia-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="experiencia-icon"><i class="fas fa-moon"></i></div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Descanso real
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Camas Queen, A/C silencioso y habitaciones impecables para
+              recargar energías.
+            </p>
+          </div>
+          <div class="experiencia-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="experiencia-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Privacidad total
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Acceso controlado, estacionamiento privado y ambiente discreto las
+              24 horas.
+            </p>
+          </div>
+          <div class="experiencia-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="experiencia-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Ubicación estratégica
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              A minutos de la garita San Ysidro, Zona Río y las principales vías
+              de Tijuana.
+            </p>
+          </div>
+          <div class="experiencia-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="experiencia-icon">
+              <i class="fas fa-concierge-bell"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Atención personalizada
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Recepción 24/7, asistente virtual y equipo listo para ayudarte en
+              todo momento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider u-bg-cream">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,22 C360,-18 1080,62 1440,22 L1440,64 L0,64 Z"
+          fill="#0f2342"
+        />
+      </svg>
+    </div>
+
+    <!-- ══════════════ HABITACIONES ══════════════ -->
+    <section id="habitaciones" class="py-20 u-bg-navy">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Alojamiento
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold text-white section-title"
+          >
+            Nuestras Habitaciones
+          </h2>
+          <p class="text-gray-300 max-w-xl mx-auto mt-5">
+            Espacios diseñados para tu confort y descanso, con todas las
+            comodidades que necesitas
+          </p>
+        </div>
+        <div class="room-card-list">
+          <!-- Tiempo Limitado -->
+          <div class="room-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="u-rel-overflow">
+              <picture>
+                <source srcset="img/imagen-01.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-01.webp"
+                  alt="Habitación Tiempo Limitado"
+                  class="room-card-image"
+                  width="1500"
+                  height="704"
+                />
+              </picture>
+            </div>
+            <div class="p-6 room-card-content">
+              <span class="room-card-price room-price-badge"
+                >$500 MXN / 4 horas</span
+              >
+              <p
+                class="text-xs font-semibold uppercase tracking-widest mb-1 u-text-gold"
+              >
+                4 Horas
+              </p>
+              <h3
+                class="font-display text-2xl font-bold mb-2 dark:text-white u-text-navy"
+              >
+                Habitación Tiempo Limitado
+              </h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                Perfecta para descansos rápidos o necesidades temporales.
+              </p>
+              <ul
+                class="text-sm text-gray-600 dark:text-gray-300 space-y-2 mb-5"
+              >
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-tag check-gold text-xs"></i>
+                  <strong>Precio:</strong> $500 pesos
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-users check-gold text-xs"></i>
+                  <strong>Máximo 2 personas por habitación</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-user-plus check-gold text-xs"></i>
+                  <strong
+                    >Solo una persona adicional permitida por habitación con un
+                    costo adicional de $200 pesos</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong>Depósito reembolsable por mascota</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong
+                    >$500 pesos que se le devolverán al momento de su salida,
+                    siempre que la habitación no presente daños causados por la
+                    mascota</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-bed check-gold text-xs"></i>
+                  <strong>Cama Queen Size</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-car check-gold text-xs"></i>
+                  <strong>Estacionamiento privado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-snowflake check-gold text-xs"></i>
+                  <strong>Aire Acondicionado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-wifi check-gold text-xs"></i>
+                  <strong>Wi-Fi Gratis</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sencilla -->
+          <div class="room-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="u-rel-overflow">
+              <picture>
+                <source srcset="img/imagen-02.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-02.webp"
+                  alt="Habitación Sencilla"
+                  class="room-card-image"
+                  width="1500"
+                  height="704"
+                />
+              </picture>
+              <div class="room-card-image-caption">
+                <small>Comodidad, descanso y</small>
+                <strong>Ubicación</strong>
+              </div>
+              <div class="u-badge-tl">
+                <span class="room-popular-badge">Popular</span>
+              </div>
+            </div>
+            <div class="p-6 room-card-content">
+              <span class="room-card-price room-price-badge"
+                >$1,300 MXN / 24 horas</span
+              >
+              <p
+                class="text-xs font-semibold uppercase tracking-widest mb-1 u-text-gold"
+              >
+                24 horas
+              </p>
+              <h3 class="font-display text-2xl font-bold mb-2 u-text-navy">
+                Habitación Sencilla
+              </h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                Comodidad y funcionalidad para estancias prolongadas.
+              </p>
+              <ul
+                class="text-sm text-gray-600 dark:text-gray-300 space-y-2 mb-5"
+              >
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-tag check-gold text-xs"></i>
+                  <strong>Precio:</strong> $1,300 pesos
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-clock check-gold text-xs"></i>
+                  <strong>Estancia por 24 horas</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-bed check-gold text-xs"></i>
+                  <strong>Cama Queen Size</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-user-plus check-gold text-xs"></i>
+                  <strong
+                    >Solo Una persona adicional permitida por habitación con un
+                    costo : $200 pesos</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong>Depósito reembolsable por mascota</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong
+                    >$500 pesos que se le devolverán al momento de su salida,
+                    siempre que la habitación no presente daños causados por su
+                    mascota</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-car check-gold text-xs"></i>
+                  <strong>Estacionamiento privado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-snowflake check-gold text-xs"></i>
+                  <strong>Aire Acondicionado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-wifi check-gold text-xs"></i>
+                  <strong>Wi-Fi Gratis</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Doble -->
+          <div class="room-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="u-rel-overflow">
+              <picture>
+                <source srcset="img/imagen-03.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-03.webp"
+                  alt="Habitación Doble"
+                  class="room-card-image"
+                  width="1500"
+                  height="704"
+                />
+              </picture>
+              <div class="room-card-image-caption">
+                <small>Tu mejor descanso</small>
+                <strong>En Tijuana</strong>
+              </div>
+            </div>
+            <div class="p-6 room-card-content">
+              <span class="room-card-price room-price-badge"
+                >$1,600 MXN / 24 horas</span
+              >
+              <p
+                class="text-xs font-semibold uppercase tracking-widest mb-1 u-text-gold"
+              >
+                24 horas
+              </p>
+              <h3 class="font-display text-2xl font-bold mb-2 u-text-navy">
+                Habitación Doble
+              </h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                Espacio ideal para familias de 2 a 4 personas.
+              </p>
+              <ul
+                class="text-sm text-gray-600 dark:text-gray-300 space-y-2 mb-5"
+              >
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-tag check-gold text-xs"></i>
+                  <strong>Precio:</strong> $1,600 pesos
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-clock check-gold text-xs"></i>
+                  <strong>Estancia por 24 horas</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-bed check-gold text-xs"></i>
+                  <strong>2 Camas Queen Size</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-user-plus check-gold text-xs"></i>
+                  <strong
+                    >Solo una persona adicional permitida por habitación, con un
+                    costo de $200 pesos</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong>Depósito reembolsable por mascota</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-paw check-gold text-xs"></i>
+                  <strong
+                    >$500 pesos que se le devolverán al momento de su salida,
+                    siempre que la habitación no presente daños causados por su
+                    mascota</strong
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-car check-gold text-xs"></i>
+                  <strong>Estacionamiento privado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-snowflake check-gold text-xs"></i>
+                  <strong>Aire Acondicionado</strong>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fas fa-wifi check-gold text-xs"></i>
+                  <strong>Wi-Fi Gratis</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparativa de habitaciones -->
+        <div class="room-compare-wrap" data-aos="fade-up">
+          <h3
+            class="font-display text-2xl md:text-3xl font-bold text-white text-center mb-8"
+          >
+            Comparativa rápida
+          </h3>
+          <div class="room-compare-scroll">
+            <table class="room-compare-table">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Tiempo Limitado</th>
+                  <th class="room-compare-popular">
+                    Sencilla <span>Popular</span>
+                  </th>
+                  <th>Doble</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Precio</td>
+                  <td>$500 MXN</td>
+                  <td>$1,300 MXN</td>
+                  <td>$1,600 MXN</td>
+                </tr>
+                <tr>
+                  <td>Duración</td>
+                  <td>4 horas</td>
+                  <td>24 horas</td>
+                  <td>24 horas</td>
+                </tr>
+                <tr>
+                  <td>Camas</td>
+                  <td>1 Queen</td>
+                  <td>1 Queen</td>
+                  <td>2 Queen</td>
+                </tr>
+                <tr>
+                  <td>Personas</td>
+                  <td>Hasta 2</td>
+                  <td>Hasta 2</td>
+                  <td>2–4</td>
+                </tr>
+                <tr>
+                  <td>Wi-Fi</td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                </tr>
+                <tr>
+                  <td>Estacionamiento</td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                </tr>
+                <tr>
+                  <td>A/C</td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                  <td><i class="fas fa-check check-gold"></i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider u-bg-navy">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,22 C480,64 960,4 1440,32 L1440,64 L0,64 Z"
+          fill="var(--cream)"
+        />
+      </svg>
+    </div>
+
+    <!-- ══════════════ PROMESA ══════════════ -->
+    <section class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto space-y-8">
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="0">
+            <h2
+              class="font-display text-3xl md:text-4xl font-bold mb-6 u-text-red"
+            >
+              PRIVACIDAD, SEGURIDAD, CONFORT
+            </h2>
+            <h3 class="font-display text-xl font-bold mb-4 u-text-navy">
+              Es nuestra prioridad
+            </h3>
+            <div class="space-y-4">
+              <p
+                class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg"
+              >
+                En Hotel ALCYNNE, cada detalle está pensado para ofrecerte una
+                experiencia única donde la privacidad es respetada, la seguridad
+                es prioridad y el confort se siente en cada rincón.
+              </p>
+              <p
+                class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg"
+              >
+                Nuestro ambiente moderno y acogedor está diseñado para familias
+                que buscan tranquilidad, descanso y atención personalizada.
+                Aquí, te sentirás como en casa, rodeado de confianza y
+                bienestar.
+              </p>
+            </div>
+          </div>
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="font-display text-xl font-bold mb-4 u-text-navy">
+              REGLAMENTO INTERNO Y POLÍTICAS DE ESTANCIA
+            </h3>
+            <div
+              class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-4 text-lg"
+            >
+              <div>
+                <h4 class="font-semibold mb-3 u-text-navy">
+                  1. Ocupación y Acceso
+                </h4>
+                <div class="space-y-3">
+                  <div>
+                    <p class="font-medium mb-2"><strong>Visitas:</strong></p>
+                    <p>
+                      Por estricta seguridad y bienestar de nuestros huéspedes,
+                      queda prohibido el acceso de visitas no registradas a las
+                      instalaciones y habitaciones del hotel.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="font-medium mb-2">
+                      <strong>Capacidad Adicional:</strong>
+                    </p>
+                    <p>
+                      Se acepta un máximo de una persona adicional por
+                      habitación. Este servicio está sujeto a un cargo nocturno
+                      de $200 pesos MXN (o su equivalente en USD).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-4 text-lg"
+            >
+              <div>
+                <h4 class="font-semibold mb-3 u-text-navy">
+                  2. Estacionamiento y Vehículos
+                </h4>
+                <div class="space-y-3">
+                  <div>
+                    <p class="font-medium mb-2">
+                      <strong>Exclusión de Responsabilidad:</strong>
+                    </p>
+                    <p class="mb-4">
+                      Exclusión de responsabilidad: El hotel no se hace
+                      responsable por daños, hurtos o pérdidas que puedan sufrir
+                      los vehículos estacionados en la propiedad. El huésped
+                      será responsable por los daños que su vehículo cause a las
+                      instalaciones.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="font-medium mb-2">
+                      <strong>Vehículos Eléctricos (EV):</strong>
+                    </p>
+                    <p class="mb-4">
+                      Por protocolos de prevención de riesgos, no se permite el
+                      estacionamiento ni el ingreso de vehículos eléctricos (EV)
+                      a las instalaciones. El huésped asume la responsabilidad
+                      total e íntegra por cualquier siniestro (incluyendo
+                      incendios) que dicho vehículo ocasione a la propiedad.
+                    </p>
+                  </div>
+                  <h4 class="font-semibold mb-2 mt-4 u-text-navy">
+                    3. Pertenencias Personales
+                  </h4>
+                  <div>
+                    <p class="font-medium mb-2">
+                      <strong>Objetos Olvidados:</strong>
+                    </p>
+                    <p>
+                      No asumimos responsabilidad alguna por la pérdida o
+                      extravío de objetos personales dejados en las habitaciones
+                      o áreas comunes tras el check-out.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SERVICIOS ══════════════ -->
+    <section id="servicios" class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Lo que incluye
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Nuestros Servicios
+          </h2>
+          <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto mt-5">
+            Todo lo que necesitas para una estancia inolvidable
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+            <button
+              type="button"
+              class="service-icon service-icon--clickable"
+              onclick="openImageModal('img/imagen-24.webp')"
+              aria-label="Ampliar c\u00f3digo QR del Wi-Fi"
+            >
+              <picture>
+                <source srcset="img/imagen-24.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-24.webp"
+                  alt="C\u00f3digo QR para conectarse al Wi-Fi del Hotel Alcynne"
+                  class="w-full h-full object-cover"
+                  width="2255"
+                  height="2255"
+                />
+              </picture>
+              <span class="service-icon-zoom" aria-hidden="true">
+                <i class="fas fa-search-plus"></i>
+              </span>
+            </button>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Wi-Fi Gratis
+            </h3>
+            <p class="text-gray-500 text-sm">
+              Internet de alta velocidad en todas las áreas del hotel.
+              <span class="block mt-1 text-xs text-gray-400">
+                <i class="fas fa-search-plus mr-1"></i>
+                Toca el QR para ampliarlo
+              </span>
+            </p>
+          </div>
+          <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-icon">
+              <picture>
+                <source srcset="img/imagen-22.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-22.webp"
+                  alt="Estacionamiento Privado"
+                  class="w-full h-full object-cover"
+                  width="1600"
+                  height="739"
+                />
+              </picture>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Estacionamiento Privado
+            </h3>
+            <p class="text-gray-500 text-sm">
+              Seguro y vigilado las 24 horas para mayor tranquilidad
+            </p>
+          </div>
+          <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-icon">
+              <picture>
+                <source srcset="img/imagen-17.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/imagen-17.webp"
+                  alt="Pago con Tarjeta"
+                  class="w-full h-full object-cover"
+                  width="640"
+                  height="402"
+                />
+              </picture>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Pago con Tarjeta
+            </h3>
+            <p class="text-gray-500 text-sm">
+              Aceptamos tarjetas de crédito y débito. Todos los precios incluyen
+              impuestos
+            </p>
+          </div>
+          <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-icon">
+              <picture>
+                <source srcset="img/pet.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/pet.webp"
+                  alt="Pet Friendly en Hotel Alcynne"
+                  class="w-full h-full object-cover"
+                  width="4000"
+                  height="6000"
+                />
+              </picture>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 u-text-navy">
+              Pet Friendly
+            </h3>
+            <p class="text-gray-500 text-sm">
+              Somos pet friendly. Depósito reembolsable de
+              <strong>$500 MXN</strong> al check-out si la habitación no
+              presenta daños. Avísanos al reservar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ REGLAMENTO ══════════════ -->
+    <section id="reglamento" class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Importante
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Reglamento y Políticas
+          </h2>
+        </div>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-6">
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="0">
+            <h3
+              class="font-display text-xl font-bold mb-3 flex items-center gap-2 u-text-navy"
+            >
+              <i class="fas fa-users-slash u-text-gold"></i>
+              Ocupación
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Queda prohibido el acceso de visitas no registradas. Se acepta
+              máximo 1 persona adicional por habitación con cargo de
+              <strong>$200 MXN</strong>.
+            </p>
+          </div>
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="100">
+            <h3
+              class="font-display text-xl font-bold mb-3 flex items-center gap-2 u-text-navy"
+            >
+              <i class="fas fa-car u-text-gold"></i> Vehículos
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              El huésped asume responsabilidad por daños causados por su
+              vehículo.
+              <strong>No se permiten vehículos eléctricos (EV)</strong> por
+              protocolos de seguridad.
+            </p>
+          </div>
+          <div class="policy-card" data-aos="fade-up" data-aos-delay="200">
+            <h3
+              class="font-display text-xl font-bold mb-3 flex items-center gap-2 u-text-navy"
+            >
+              <i class="fas fa-box-open u-text-gold"></i>
+              Pertenencias
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              No asumimos responsabilidad por pérdida de objetos personales
+              dejados en habitaciones o áreas comunes tras el check-out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ GALERÍA ══════════════ -->
+    <div class="wave-divider u-bg-cream">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,42 C480,2 960,64 1440,22 L1440,0 L0,0 Z"
+          fill="var(--navy)"
+        />
+      </svg>
+    </div>
+    <!-- ══════════════ TOUR VIRTUAL 360° ══════════════ -->
+    <section id="tour-virtual" class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Recorre nuestras instalaciones
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Tour Virtual
+          </h2>
+          <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto mt-5">
+            Desliza o arrastra para explorar cada espacio antes de hospedarte
+          </p>
+        </div>
+
+        <div
+          class="vt-container max-w-5xl mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <div class="vt-tabs" role="tablist" aria-label="Vistas del hotel">
+            <button
+              type="button"
+              class="vt-tab vt-tab--active"
+              role="tab"
+              aria-selected="true"
+              data-vt-target="vt-view-fachada"
+            >
+              <i class="fas fa-building"></i>
+              <span>Fachada</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-recepcion"
+            >
+              <i class="fas fa-concierge-bell"></i>
+              <span>Recepción</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-habitacion"
+            >
+              <i class="fas fa-bed"></i>
+              <span>Habitación</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-estacionamiento"
+            >
+              <i class="fas fa-car"></i>
+              <span>Estacionamiento</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-habitacion-sencilla"
+            >
+              <i class="fas fa-bed"></i>
+              <span>Habitación Sencilla</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-habitacion-doble"
+            >
+              <i class="fas fa-bed"></i>
+              <span>Habitación Doble</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-accesos"
+            >
+              <i class="fas fa-door-open"></i>
+              <span>Accesos</span>
+            </button>
+            <button
+              type="button"
+              class="vt-tab"
+              role="tab"
+              aria-selected="false"
+              data-vt-target="vt-view-estacionamiento-2"
+            >
+              <i class="fas fa-car"></i>
+              <span>Estacionamiento 2</span>
+            </button>
+          </div>
+
+          <div
+            id="vt-stage"
+            class="vt-stage"
+            tabindex="0"
+            role="region"
+            aria-label="Vista panor\u00e1mica interactiva"
+          >
+            <div
+              class="vt-view vt-view--active"
+              id="vt-view-fachada"
+              role="tabpanel"
+              aria-label="Vista de la fachada del hotel"
+            >
+              <picture>
+                <source srcset="img/imagen-013.avif" type="image/avif" />
+                <img
+                  src="img/imagen-013.webp"
+                  alt="Fachada del Hotel Alcynne en Tijuana"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-recepcion"
+              role="tabpanel"
+              aria-label="Vista de la recepci\u00f3n"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-27.avif" type="image/avif" />
+                <img
+                  src="img/imagen-27.webp"
+                  alt="Recepci\u00f3n del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-habitacion"
+              role="tabpanel"
+              aria-label="Vista de una habitaci\u00f3n"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-01.avif" type="image/avif" />
+                <img
+                  src="img/imagen-01.webp"
+                  alt="Habitaci\u00f3n del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-estacionamiento"
+              role="tabpanel"
+              aria-label="Vista del estacionamiento"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-20.avif" type="image/avif" />
+                <img
+                  src="img/imagen-20.webp"
+                  alt="Estacionamiento privado del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-habitacion-sencilla"
+              role="tabpanel"
+              aria-label="Vista de la habitaci\u00f3n sencilla"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-02.avif" type="image/avif" />
+                <img
+                  src="img/imagen-02.webp"
+                  alt="Habitaci\u00f3n sencilla del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-habitacion-doble"
+              role="tabpanel"
+              aria-label="Vista de la habitaci\u00f3n doble"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-03.avif" type="image/avif" />
+                <img
+                  src="img/imagen-03.webp"
+                  alt="Habitaci\u00f3n doble del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-accesos"
+              role="tabpanel"
+              aria-label="Vista de los accesos del hotel"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-19.avif" type="image/avif" />
+                <img
+                  src="img/imagen-19.webp"
+                  alt="Accesos del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+            <div
+              class="vt-view"
+              id="vt-view-estacionamiento-2"
+              role="tabpanel"
+              aria-label="Otra vista del estacionamiento"
+              hidden
+            >
+              <picture>
+                <source srcset="img/imagen-22.avif" type="image/avif" />
+                <img
+                  src="img/imagen-22.webp"
+                  alt="Segundo estacionamiento del Hotel Alcynne"
+                  class="vt-image"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </picture>
+            </div>
+
+            <div class="vt-hint" id="vt-hint" aria-hidden="true">
+              <i class="fas fa-arrows-alt-h"></i>
+              <span>Explora el espacio</span>
+            </div>
+
+            <div class="vt-progress" aria-hidden="true">
+              <div class="vt-progress__bar" id="vt-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="vt-foot">
+            <div class="vt-controls">
+              <button
+                type="button"
+                class="vt-control"
+                id="vt-autopan"
+                aria-pressed="false"
+                aria-label="Pausar o reanudar movimiento automático"
+              >
+                <i class="fas fa-pause"></i>
+                <span class="vt-control__label">Pausar</span>
+              </button>
+              <button
+                type="button"
+                class="vt-control"
+                id="vt-fullscreen"
+                aria-label="Pantalla completa"
+              >
+                <i class="fas fa-expand"></i>
+                <span class="vt-control__label">Pantalla completa</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="py-20 u-bg-navy">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Galería
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold text-white section-title"
+          >
+            Nuestras Instalaciones
+          </h2>
+          <p class="text-gray-300 max-w-xl mx-auto mt-5">
+            Descubra lo que ofrece Hotel Alcynne
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="0"
+            onclick="openImageModal('img/imagen-01.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-01.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-01.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1500"
+                height="704"
+              />
+            </picture>
+            <div class="room-card-image-caption">
+              <small>Experiencias que</small>
+              <strong>Te hacen volver</strong>
+            </div>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="50"
+            onclick="openImageModal('img/imagen-02.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-02.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-02.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1500"
+                height="704"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openImageModal('img/imagen-03.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-03.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-03.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1500"
+                height="704"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+            onclick="openImageModal('img/imagen-19.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-19.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-19.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1500"
+                height="842"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="0"
+            onclick="openImageModal('img/imagen-27.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-27.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-27.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="50"
+            onclick="openImageModal('img/imagen-06.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-06.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-06.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openImageModal('img/imagen-20.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-20.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-20.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+            onclick="openImageModal('img/imagen-22.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-22.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-22.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="739"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="0"
+            onclick="openImageModal('img/imagen-09.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-09.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-09.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="50"
+            onclick="openImageModal('img/imagen-10.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-10.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-10.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openImageModal('img/imagen-11.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-11.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-11.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1920"
+                height="1080"
+              />
+            </picture>
+          </div>
+          <div
+            class="gallery-item u-h-280"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+            onclick="openImageModal('img/imagen-13.webp')"
+          >
+            <picture>
+              <source srcset="img/imagen-13.avif" type="image/avif" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/imagen-13.webp"
+                alt="Hotel Alcynne"
+                class="w-full h-full object-cover"
+                width="1600"
+                height="900"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wave-divider u-bg-navy">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,22 C480,64 960,4 1440,40 L1440,64 L0,64 Z"
+          fill="var(--cream)"
+        />
+      </svg>
+    </div>
+
+    <!-- Image Modal (Lightbox premium) -->
+    <div id="imageModal" class="lightbox-modal hidden">
+      <button
+        type="button"
+        class="lightbox-close"
+        onclick="closeImageModal()"
+        aria-label="Cerrar"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev"
+        onclick="lightboxPrev()"
+        aria-label="Anterior"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next"
+        onclick="lightboxNext()"
+        aria-label="Siguiente"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="lightbox-inner">
+        <img id="modalImage" alt="Hotel Alcynne" />
+        <p id="lightboxCounter" class="lightbox-counter"></p>
+      </div>
+    </div>
+
+    <!-- ══════════════ INFO PRÁCTICA ══════════════ -->
+    <section id="informacion" class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Para viajeros
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Información Práctica
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div class="info-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="info-icon-box"><i class="fas fa-car"></i></div>
+              <h3 class="font-display text-xl font-bold u-text-navy">
+                Transporte
+              </h3>
+            </div>
+            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2">
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Estacionamiento privado vigilado
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                5 min de la garita San Ysidro
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Fácil acceso a principales vías
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Cerca de transporte público
+              </li>
+            </ul>
+          </div>
+          <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="info-icon-box"><i class="fas fa-store"></i></div>
+              <h3 class="font-display text-xl font-bold u-text-navy">
+                Servicios Cercanos
+              </h3>
+            </div>
+            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2">
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Tiendas de conveniencia a 2 cuadras
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Restaurantes locales cercanos
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Farmacias 24/7
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Centros comerciales a 10 minutos
+              </li>
+            </ul>
+          </div>
+          <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="info-icon-box"><i class="fas fa-lightbulb"></i></div>
+              <h3 class="font-display text-xl font-bold u-text-navy">
+                Consejos Útiles
+              </h3>
+            </div>
+            <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2">
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Documenta tu estancia con fotos
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Guarda copia de tus documentos
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Ten listo tu itinerario de viaje
+              </li>
+              <li class="flex gap-2 items-start">
+                <i
+                  class="fas fa-check check-gold mt-0.5 flex-shrink-0 text-xs"
+                ></i>
+                Verifica requisitos de entrada a EE.UU.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ UBICACIÓN ══════════════ -->
+    <section id="ubicacion" class="py-20 u-bg-cream">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            ¿Dónde estamos?
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold section-title u-text-navy"
+          >
+            Nuestra Ubicación
+          </h2>
+        </div>
+        <div
+          class="max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl map-wrapper"
+        >
+          <div id="leaflet-map" class="u-leaflet-frame"></div>
+          <div class="p-8 bg-white dark:bg-gray-800">
+            <div class="flex justify-center mb-6">
+              <button id="directions-btn" type="button" class="btn-gold">
+                <i class="fas fa-directions"></i> Cómo llegar desde mi ubicación
+              </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 class="font-display text-xl font-bold mb-4 u-text-navy">
+                  Contacto
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3">
+                    <div class="info-icon-box u-info-icon-md">
+                      <i class="fas fa-map-marker-alt u-fs-1"></i>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-sm u-text-navy">Dirección</p>
+                      <p class="text-gray-500 text-sm">
+                        Avenida Azueta #1589, Col. Libertad<br />CP 22400,
+                        Tijuana, BC, México
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="info-icon-box u-info-icon-md">
+                      <i class="fas fa-phone u-fs-1"></i>
+                    </div>
+                    <a
+                      href="tel:+5216122247954"
+                      class="font-bold text-lg hover:underline u-text-gold"
+                      >612 224 7954</a
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="info-icon-box u-info-icon-md">
+                      <i class="fas fa-clock u-fs-1"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                      Recepción 24/7 &nbsp;·&nbsp; Check-in: 1:00 PM
+                      &nbsp;·&nbsp; Check-out: 12:00 MD
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-bold mb-4 u-text-navy">
+                  Distancias
+                </h3>
+                <div class="space-y-3">
+                  <div
+                    class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300"
+                  >
+                    <i
+                      class="fas fa-border-all w-5 text-center u-text-gold"
+                    ></i>
+                    <span>5 min · Garita San Ysidro</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300"
+                  >
+                    <i
+                      class="fas fa-shopping-bag w-5 text-center u-text-gold"
+                    ></i>
+                    <span>5 min · Zona Río</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300"
+                  >
+                    <i class="fas fa-plane w-5 text-center u-text-gold"></i>
+                    <span>10 min · Aeropuerto Internacional</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300"
+                  >
+                    <i
+                      class="fas fa-border-all w-5 text-center u-text-gold"
+                    ></i>
+                    <span>15 min · Garita de Otay</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TESTIMONIOS ══════════════ -->
+    <div class="wave-divider u-bg-cream">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,42 C360,4 1080,64 1440,22 L1440,0 L0,0 Z"
+          fill="var(--navy)"
+        />
+      </svg>
+    </div>
+    <section id="testimonios" class="py-20 u-bg-navy">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Reseñas
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold text-white section-title"
+          >
+            Lo Que Dicen Nuestros Huéspedes
+          </h2>
+          <div class="mt-6 flex justify-center">
+            <div class="rating-badge">
+              <i class="fas fa-star"></i> 4.2 / 5 &nbsp;·&nbsp;
+              <span class="font-normal text-sm">124 reseñas en Google</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+              lang="en"
+            >
+              "Honestly just want to give thanks to the whole team. Went there,
+              forgot more than 2k in the room wallet and all, called the next
+              day, they said yes it's here — 'nothing gets lost here'. If you
+              come through here you are in good hands. Thanks again."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 3 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="75">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+            >
+              "Un excelente lugar confortable para convivir en familia. Pasé un
+              momento muy agradable, buen servicio y un personal muy amable.
+              Comida muy rica, recomendable."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 7 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+            >
+              "De lo mejor. Me atendieron rápido y con muy buen precio y
+              atención. Solo les falta una terminal para pagar con tarjeta, pero
+              todo muy bien y con muy buena atención."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 5 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="225">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+              lang="en"
+            >
+              "One of the best hotels in Mexico. I highly recommend to give it a
+              try."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 3 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+              lang="en"
+            >
+              "Very nice & clean rooms, friendly staff & my favorite — HOT
+              WATER!"
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 5 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="75">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+            >
+              "Lugar muy adecuado para las personas que quieran tener privacidad
+              y tranquilidad, en una zona céntrica y sin tráfico, cerca del
+              aeropuerto."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 7 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+              lang="en"
+            >
+              "Nice and clean rooms, hot water, private parking, great price."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 4 años · Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-aos="fade-up" data-aos-delay="225">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-xs leading-relaxed"
+              lang="en"
+            >
+              "Comfortable, clean, not expensive. You can rent a room from 5 to
+              24 hrs. Family oriented with no adult movies."
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 5 años · Google</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="review-with-response max-w-3xl mx-auto mt-12"
+          data-aos="fade-up"
+        >
+          <div class="review-with-response-header">
+            <i class="fas fa-comments-alt"></i>
+            <span>Respondemos a todas las reseñas, incluso las críticas</span>
+          </div>
+          <div class="review-with-response-card">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="far fa-star"></i
+                ><i class="far fa-star"></i>
+              </div>
+              <span
+                class="review-google-tag"
+                title="Reseña verificada en Google"
+              >
+                <i class="fab fa-google"></i>
+              </span>
+            </div>
+            <p
+              class="text-gray-600 dark:text-gray-300 italic mb-4 text-sm leading-relaxed"
+            >
+              "Les falta poner más atención. Sus TVs no funcionan y falta más
+              supervisión en la limpieza, sobre todo en los cambios de cama."
+            </p>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="avatar-circle u-info-icon-sm" aria-hidden="true">
+                <i class="fab fa-google"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-xs u-text-navy">
+                  Reseña verificada
+                </p>
+                <p class="text-gray-400 text-xs">Hace 4 años · Google</p>
+              </div>
+            </div>
+
+            <div class="hotel-reply">
+              <div class="hotel-reply-header">
+                <span class="hotel-reply-avatar" aria-hidden="true">
+                  <i class="fas fa-hotel"></i>
+                </span>
+                <div>
+                  <p class="hotel-reply-name">Respuesta del Hotel Alcynne</p>
+                  <p class="hotel-reply-meta">Equipo de gerencia</p>
+                </div>
+              </div>
+              <p class="hotel-reply-text">
+                Agradecemos sinceramente sus comentarios. Su retroalimentación
+                nos ayudó a renovar el sistema de televisión por cable en todas
+                las habitaciones y a reforzar los protocolos de supervisión de
+                limpieza con un nuevo encargado por turno. Esperamos darle la
+                bienvenida nuevamente para que compruebe los cambios.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-16 md:mt-20" data-aos="fade-up">
+          <a
+            href="https://www.google.com/maps/place/Hotel+Alcynne/@32.5365291,-117.0081013,17z/data=!4m11!3m10!1s0x80d94860a5661335:0x886b3152c9f78dbd!5m2!4m1!1i2!8m2!3d32.5365291!4d-117.0081013!9m1!1b1!16s%2Fg%2F11b6_7tt50?hl=es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reviews-google-cta"
+          >
+            <i class="fab fa-google"></i>
+            <span>Ver todas las reseñas en Google Maps</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="wave-divider u-bg-navy">
+      <svg
+        viewBox="0 0 1440 64"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,22 C360,64 1080,4 1440,40 L1440,64 L0,64 Z"
+          fill="var(--navy)"
+        />
+      </svg>
+    </div>
+
+    <!-- ══════════════ CONTACTO ══════════════ -->
+    <section id="contacto" class="py-20 u-bg-navy">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <p
+            class="text-sm font-semibold uppercase tracking-widest mb-3 u-text-gold"
+          >
+            Contáctanos
+          </p>
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold text-white section-title"
+          >
+            ¿Listo para hospedarte?
+          </h2>
+          <p class="text-gray-300 max-w-xl mx-auto mt-5">
+            Llámanos o escríbenos por WhatsApp, estamos disponibles las 24 horas
+          </p>
+        </div>
+        <div
+          class="max-w-3xl mx-auto grid md:grid-cols-2 gap-6 mb-12"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <a href="tel:+5216122247954" class="contact-card u-card-glass">
+            <div class="contact-icon-box">
+              <i class="fas fa-phone-alt fa-lg u-text-gold-light"></i>
+            </div>
+            <div>
+              <p class="text-sm text-gray-300 mb-1">Llamar directo</p>
+              <p class="font-display text-2xl font-bold text-white">
+                612 224 7954
+              </p>
+              <p class="text-xs text-gray-400 mt-1">Recepción 24/7</p>
+            </div>
+          </a>
+          <a
+            href="https://wa.me/5216122247954?text=Hola,%20me%20gustaría%20contactar%20con%20ustedes"
+            target="_blank"
+            class="contact-card u-card-success"
+          >
+            <div class="contact-icon-box u-bg-success-grad">
+              <i class="fab fa-whatsapp text-white"></i>
+            </div>
+            <div>
+              <p class="text-sm text-gray-300 mb-1">WhatsApp</p>
+              <p class="font-display text-2xl font-bold text-white">
+                Contáctanos ahora
+              </p>
+              <p class="text-xs text-gray-400 mt-1">Respuesta inmediata</p>
+            </div>
+          </a>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+          <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">
+            Síguenos en redes
+          </p>
+          <div class="flex justify-center gap-4">
+            <a
+              href="https://www.facebook.com/hotel.alcynne"
+              target="_blank"
+              class="social-btn social-btn--facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-btn social-btn--instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="social-btn social-btn--x" aria-label="X">
+              <svg class="social-icon-x" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer class="py-14">
+      <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-10 mb-10">
+          <div class="md:col-span-2 footer-brand">
+            <div class="flex items-center gap-3 mb-4">
+              <picture>
+                <source srcset="img/simbolo-01.png" type="image/png" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/simbolo-01.png"
+                  alt="Logo"
+                  class="footer-hotel-symbol"
+                  width="56"
+                  height="56"
+                />
+              </picture>
+              <span class="font-display text-2xl font-bold text-white"
+                >Hotel <em class="u-em-gold">Alcynne</em></span
+              >
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-2">
+              Experiencia, confort y seguridad en Tijuana, B.C.
+            </p>
+            <p class="text-xs text-gray-500">
+              Av. Azueta #1589, Col. Libertad, CP 22400, Tijuana, BC, México
+            </p>
+          </div>
+          <div class="footer-legal">
+            <h4
+              class="text-white text-sm font-semibold uppercase tracking-widest mb-4"
+            >
+              Legal
+            </h4>
+            <a href="aviso-legal.html" target="_blank" class="footer-link"
+              >Aviso Legal</a
+            >
+            <a
+              href="terminos-condiciones.html"
+              target="_blank"
+              class="footer-link"
+              >Términos y Condiciones</a
+            >
+            <a
+              href="politicas-privacidad.html"
+              target="_blank"
+              class="footer-link"
+              >Políticas de Privacidad</a
+            >
+            <a href="politica-cookies.html" target="_blank" class="footer-link"
+              >Política de Cookies</a
+            >
+            <a href="politicas-empresa.html" target="_blank" class="footer-link"
+              >Políticas de la Empresa</a
+            >
+          </div>
+          <div class="footer-services">
+            <h4
+              class="text-white text-sm font-semibold uppercase tracking-widest mb-4"
+            >
+              Servicios
+            </h4>
+            <p class="footer-link">Wi-Fi Gratis</p>
+            <p class="footer-link">Estacionamiento Privado</p>
+            <p class="footer-link">Pago con Tarjeta</p>
+            <p class="footer-link">Recepción 24/7</p>
+          </div>
+        </div>
+        <div class="footer-bottom text-center pt-8 u-border-top-gold">
+          <p class="text-gray-500 text-sm mb-3">
+            &copy; <span id="footer-year">2026</span> Hotel Alcynne. Todos los
+            derechos reservados.
+          </p>
+          <div class="studio-credit">
+            <div class="studio-credit__signature">
+              <picture>
+                <source srcset="img/logo-02.avif" type="image/avif" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="img/logo-02.webp"
+                  alt="Developer Studio Digital"
+                  class="h-7 w-auto object-contain"
+                />
+              </picture>
+              <p class="studio-credit__text">
+                Diseñado y Desarrollado con tecnología de alto rendimiento por
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=serie1613@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="studio-credit__link"
+                  >Developer Studio Digital</a
+                >
+              </p>
+            </div>
+            <p class="studio-credit__badge">
+              <span class="studio-credit__bolt" aria-hidden="true">⚡</span>
+              <span
+                >Powered by Developer Studio Digital | 100% Custom Code &amp;
+                Performance</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════════ COOKIE CONSENT BANNER ══════════════ -->
+    <div
+      id="cookie-banner"
+      class="cookie-banner"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Aviso de cookies"
+      hidden
+    >
+      <div class="cookie-banner__content">
+        <div class="cookie-banner__icon" aria-hidden="true">
+          <i class="fas fa-cookie-bite"></i>
+        </div>
+        <div class="cookie-banner__text">
+          <h3 class="cookie-banner__title">Aviso de cookies</h3>
+          <p class="cookie-banner__desc">
+            Usamos cookies necesarias para que el sitio funcione y, con tu
+            consentimiento, cookies de análisis para mejorar tu experiencia.
+            Consulta nuestra
+            <a href="politica-cookies.html" target="_blank" rel="noopener">
+              Política de Cookies</a
+            >.
+          </p>
+        </div>
+        <div class="cookie-banner__actions">
+          <button
+            type="button"
+            id="cookie-reject"
+            class="cookie-btn cookie-btn--ghost"
+          >
+            Solo necesarias
+          </button>
+          <button
+            type="button"
+            id="cookie-config"
+            class="cookie-btn cookie-btn--ghost"
+          >
+            Configurar
+          </button>
+          <button
+            type="button"
+            id="cookie-accept"
+            class="cookie-btn cookie-btn--primary"
+          >
+            Aceptar todas
+          </button>
+        </div>
+      </div>
+
+      <div id="cookie-config-panel" class="cookie-config" hidden>
+        <div class="cookie-config__row">
+          <div class="cookie-config__info">
+            <h4 class="cookie-config__name">Cookies necesarias</h4>
+            <p class="cookie-config__desc">
+              Imprescindibles para el funcionamiento del sitio (modo oscuro,
+              consentimiento, formularios). No se pueden desactivar.
+            </p>
+          </div>
+          <label
+            class="cookie-switch cookie-switch--locked"
+            aria-label="Cookies necesarias (siempre activas)"
+          >
+            <input type="checkbox" checked disabled />
+            <span class="cookie-switch__slider"></span>
+          </label>
+        </div>
+        <div class="cookie-config__row">
+          <div class="cookie-config__info">
+            <h4 class="cookie-config__name">Cookies de análisis</h4>
+            <p class="cookie-config__desc">
+              Nos ayudan a entender cómo usas el sitio para mejorarlo. Datos
+              anónimos y agregados.
+            </p>
+          </div>
+          <label class="cookie-switch" aria-label="Cookies de análisis">
+            <input type="checkbox" id="cookie-toggle-analytics" />
+            <span class="cookie-switch__slider"></span>
+          </label>
+        </div>
+        <div class="cookie-config__actions">
+          <button
+            type="button"
+            id="cookie-save"
+            class="cookie-btn cookie-btn--primary"
+          >
+            Guardar preferencias
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SCRIPTS ══════════════ -->
+    <script src="scripts.min.js?v=37" defer></script>
+  </body>
+</html>

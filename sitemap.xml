@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://www.hotelalcynne.com/</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.hotelalcynne.com/img/miniatura.png</image:loc>
+      <image:title>Hotel Alcynne - Tijuana B.C</image:title>
+      <image:caption>Hotel Alcynne — hospedaje en Tijuana cerca de la Garita San Ysidro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hotelalcynne.com/img/imagen-05.webp</image:loc>
+      <image:title>Hotel Alcynne - Bienvenida</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hotelalcynne.com/img/imagen-01.webp</image:loc>
+      <image:title>Habitación Tiempo Limitado - Hotel Alcynne</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hotelalcynne.com/img/imagen-02.webp</image:loc>
+      <image:title>Habitación Sencilla - Hotel Alcynne</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hotelalcynne.com/img/imagen-03.webp</image:loc>
+      <image:title>Habitación Doble - Hotel Alcynne</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.hotelalcynne.com/aviso-legal.html</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hotelalcynne.com/terminos-condiciones.html</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hotelalcynne.com/politicas-privacidad.html</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hotelalcynne.com/politica-cookies.html</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hotelalcynne.com/politicas-empresa.html</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+</urlset>
